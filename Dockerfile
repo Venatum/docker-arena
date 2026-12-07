@@ -1,4 +1,4 @@
-FROM node:26.13.1-alpine
+FROM node:26.14.0-alpine
 
 # - Upgrade alpine packages to avoid possible os vulnerabilities
 # - Tini for Handling Kernel Signals https://github.com/krallin/tini
