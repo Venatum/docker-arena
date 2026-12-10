@@ -9,17 +9,27 @@ try {
   }
 }
 
-let Bull, Bee, BullMQ;
+let Bee, BullMQ;
 
 Arena({
   ...config,
-  get Bull() {
-    return Bull || (Bull = require("bull"));
-  },
   get Bee() {
     return Bee || (Bee = require("bee-queue"));
   },
   get BullMQ() {
-    return BullMQ || (BullMQ = require("bullmq").Queue);
+    if (!BullMQ) {
+      const { Queue } = require("bullmq");
+      // bull-arena 5 passes a queue's `url` as the whole connection, but BullMQ only reads it from `connection.url`
+      BullMQ = class extends Queue {
+        constructor(name, opts) {
+          const { connection } = opts;
+          super(
+            name,
+            typeof connection === "string" ? { ...opts, connection: { url: connection } } : opts,
+          );
+        }
+      };
+    }
+    return BullMQ;
   },
 });
