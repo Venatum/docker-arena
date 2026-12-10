@@ -44,7 +44,8 @@ module.exports = {
           ],
         },
         releaseRules: [
-          { type: "*!", release: "major" },
+          // `!` is not part of the parsed type: a breaking change is matched through its notes
+          { breaking: true, release: "major" },
           { type: "chore", scope: "deps", release: "patch" },
           { type: "chore", scope: "dev-deps", release: false },
           { type: "build", scope: "docker", release: "patch" },
