@@ -9,7 +9,6 @@
   "automerge": false,
   "automergeStrategy": "merge-commit",
   "automergeType": "pr",
-  "ignoreTests": true,
   "rebaseWhen": "conflicted",
   "semanticCommitScope": "deps",
   "packageRules": [
